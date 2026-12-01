@@ -12,7 +12,7 @@ const NAV_LINKS = [
 const Header: React.FC = () => {
     const [isOpen, setIsOpen] = useState<boolean>(false);
     return (
-        <header className="max-w-[1950px] mx-auto px-4 md:px-40">
+        <header className="max-w-[1950px] w-full mx-auto px-4 md:px-40">
             <div className="flex h-15 md:h-32 items-center justify-between">
                 <Link to="/" className="text-xl md:text-5xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
                     Food Recipe

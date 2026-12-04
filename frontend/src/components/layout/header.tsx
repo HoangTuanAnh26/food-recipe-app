@@ -1,15 +1,17 @@
 import React, { useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Link } from 'react-router-dom';
 import { FaSearch, FaBars, FaTimes } from 'react-icons/fa';
 
 const NAV_LINKS = [
-    { to: '/', label: 'Home' },
-    { to: '/favorites', label: 'Favorites' },
-    { to: '/categories', label: 'Category' },
-    { to: '/profile', label: 'Profile' },
+    { to: '/', labelKey: 'nav.home' },
+    { to: '/favorites', labelKey: 'nav.favorites' },
+    { to: '/categories', labelKey: 'nav.category' },
+    { to: '/profile', labelKey: 'nav.profile' },
 ];
 
 const Header: React.FC = () => {
+    const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState<boolean>(false);
     return (
         <header className="max-w-[1950px] w-full mx-auto px-4 md:px-40">
@@ -20,7 +22,7 @@ const Header: React.FC = () => {
                 <nav className="hidden md:flex items-center gap-8 text-lg font-semibold">
                     {NAV_LINKS.map((link) => (
                         <Link key={link.to} to={link.to} className="text-slate-800 hover:text-amber-600 transition-colors">
-                            {link.label}
+                            {t(link.labelKey)}
                         </Link>
                     ))}
 
@@ -47,7 +49,7 @@ const Header: React.FC = () => {
                 <nav className="md:hidden flex flex-col gap-4 pb-6 pt-2 text-sm font-semibold text-slate-800 border-t border-slate-100">
                     {NAV_LINKS.map((link) => (
                         <Link key={link.to} to={link.to} onClick={() => setIsOpen(false)}>
-                            {link.label}
+                            {t(link.labelKey)}
                         </Link>
                     ))}
                 </nav>

@@ -1,0 +1,25 @@
+{
+  "nav": { "home": "Home", "favorites": "Favorites", "category": "Category", "profile": "Profile" },
+  "category": {
+    "eyebrow": "Browse",
+    "title": "All Categories",
+    "subtitle": "Collections covering every kind of dinner. Pick a category to open its archive.",
+    "filterPlaceholder": "Filter categories…",
+    "count_one": "{{count}} category",
+    "count_other": "{{count}} categories",
+    "matching_one": "{{count}} matching category",
+    "matching_other": "{{count}} matching categories",
+    "emptyTitle": "No category matches that",
+    "emptyHint": "Try a shorter word, or browse the full list of {{total}} categories.",
+    "surpriseTitle": "Can't decide tonight?",
+    "surpriseText": "Let us pull a random recipe from all {{total}} categories.",
+    "surpriseButton": "Surprise me"
+  },
+  "common": {
+    "loading": "Loading recipes…",
+    "retry": "Retry",
+    "error": "Something went wrong. Please try again.",
+    "search": "Search",
+    "openMenu": "Open menu"
+  }
+}

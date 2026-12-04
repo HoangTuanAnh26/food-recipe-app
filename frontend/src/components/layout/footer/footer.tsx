@@ -4,7 +4,7 @@ import { FOOTER_SECTIONS, SOCIAL_LINKS } from './footerData';
 
 const Footer: React.FC = () => {
     return (
-        <footer className="bg-slate-50 border-t border-slate-200">
+        <footer className="hidden bg-slate-50 border-t border-slate-200">
             <div className="max-w-[1945px] mx-auto px-4 md:px-40 pt-6 md:pt-[52px] pb-2 md:pb-10">
                 <div className="flex flex-col md:flex-row md:justify-between gap-4 md:gap-[60px]">
                     <div className="max-w-[320px]">

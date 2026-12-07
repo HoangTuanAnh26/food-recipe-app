@@ -4,27 +4,21 @@ import Header from './components/layout/header';
 import Footer from './components/layout/footer/footer';
 import Category from './views/category/category';
 
-import { useEffect } from 'react';
-import { useAppDispatch, useAppSelector } from './app/hooks';
-import { fetchCategories } from './features/category/categoryThunks';
+import CategoryDetail from './views/category/categoryDetail';
+import { Navigate } from 'react-router-dom';
 
 
 const App: React.FC = () => {
-  const dispatch = useAppDispatch();
-  const list = useAppSelector((state) => state.category.list);
-
-  useEffect(() => {
-    dispatch(fetchCategories());
-  }, [dispatch]);
-
-  console.log(list.status, list.items.length);
   return (
     <BrowserRouter>
       <div className="min-h-screen flex flex-col">
         <Header />
         <main className='flex-1'>
           <Routes>
+            <Route path="/" element={<Navigate to="/categories" replace />} />
             <Route path="/categories" element={<Category />} />
+            <Route path="/categories/:name" element={<CategoryDetail />} />
+            <Route path="*" element={<div className="p-10">Page not found</div>} />
           </Routes>
         </main>
         <Footer />

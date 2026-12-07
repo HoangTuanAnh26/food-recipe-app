@@ -29,7 +29,7 @@ const Category: React.FC = () => {
   const handleSurprise = () => {
     if (items.length === 0) return;
     const random = items[Math.floor(Math.random() * items.length)];
-    navigate(`/categories/${random.id}`);
+    navigate(`/categories/${encodeURIComponent(random.name)}`);
   };
   return (
     <>

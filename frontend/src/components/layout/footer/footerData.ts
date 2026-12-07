@@ -21,20 +21,20 @@ export interface SocialLink {
 export const FOOTER_SECTIONS: FooterSection[] = [
   {
     id: 'about',
-    title: 'About',
+    title: 'footer.sections.about',
     links: [
-      { label: 'About us', href: '#' },
-      { label: 'Contact us', href: '#' },
-      { label: 'Feedback', href: '#' },
+      { label: 'footer.links.aboutUs', href: '#' },
+      { label: 'footer.links.contactUs', href: '#' },
+      { label: 'footer.links.feedback', href: '#' },
     ],
   },
   {
     id: 'legal',
-    title: 'Legal',
+    title: 'footer.sections.legal',
     links: [
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms of Service', href: '#' },
-      { label: 'Cookies', href: '#' },
+      { label: 'footer.links.privacy', href: '#' },
+      { label: 'footer.links.terms', href: '#' },
+      { label: 'footer.links.cookies', href: '#' },
     ],
   },
 ];

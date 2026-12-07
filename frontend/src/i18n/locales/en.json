@@ -1,5 +1,11 @@
 {
-  "nav": { "home": "Home", "favorites": "Favorites", "category": "Category", "profile": "Profile" },
+  "nav": {
+    "home": "Home",
+    "favorites": "Favorites",
+    "category": "Category",
+    "profile": "Profile",
+    "search": "Search"
+  },
   "category": {
     "eyebrow": "Browse",
     "title": "All Categories",
@@ -21,5 +27,22 @@
     "error": "Something went wrong. Please try again.",
     "search": "Search",
     "openMenu": "Open menu"
+  },
+  "footer": {
+    "title": "Food Recipe",
+    "tagline": "Delicious recipes for everyday cooking.",
+    "copyright": "©{{year}} Food Recipe. All rights reserved.",
+    "sections": {
+      "about": "About",
+      "legal": "Legal"
+    },
+    "links": {
+      "aboutUs": "About us",
+      "contactUs": "Contact us",
+      "feedback": "Feedback",
+      "privacy": "Privacy Policy",
+      "terms": "Terms of Service",
+      "cookies": "Cookies"
+    }
   }
 }

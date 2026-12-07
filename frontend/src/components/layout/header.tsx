@@ -14,12 +14,12 @@ const Header: React.FC = () => {
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState<boolean>(false);
     return (
-        <header className="max-w-[1950px] w-full mx-auto px-4 md:px-40">
-            <div className="flex h-15 md:h-32 items-center justify-between">
-                <Link to="/" className="text-xl md:text-5xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
+        <header className="max-w-[1950px] w-full mx-auto px-4 md:px-10 xl:px-40">
+            <div className="flex h-15 md:h-24 lg:h-32 items-center justify-between">
+                <Link to="/" className="text-xl md:text-3xl lg:text-5xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
                     Food Recipe
                 </Link>
-                <nav className="hidden md:flex items-center gap-8 text-lg font-semibold">
+                <nav className="hidden md:flex items-center gap-5 lg:gap-8 text-base lg:text-lg font-semibold">
                     {NAV_LINKS.map((link) => (
                         <Link key={link.to} to={link.to} className="text-slate-800 hover:text-amber-600 transition-colors">
                             {t(link.labelKey)}

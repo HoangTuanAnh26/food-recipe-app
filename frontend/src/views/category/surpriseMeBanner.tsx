@@ -10,7 +10,7 @@ const SurpriseMeBanner: React.FC<Props> = ({ total, onSurprise }) => {
   const { t } = useTranslation();
 
   return (
-    <div className="hidden md:block max-w-[1950px] w-full mx-auto px-10 lg:px-40 pb-16 lg:pb-[90px]">
+    <div className="hidden md:block max-w-[1950px] w-full mx-auto px-10 xl:px-40 pb-16 lg:pb-[90px]">
       <div className="flex items-center justify-between gap-6 lg:gap-12 px-8 lg:px-12 py-8 lg:py-11 rounded-3xl bg-slate-900 text-white">
         <div>
           <h2 className="font-serif text-2xl lg:text-[32px] font-semibold">{t('category.surpriseTitle')}</h2>

@@ -8,3 +8,14 @@ export interface MealDbCategory {
 export interface MealDbCategoriesResponse {
   categories: MealDbCategory[];   // khóa ngoài cùng chứa cả danh sách
 }
+
+export interface MealDbMealSummary {
+  idMeal: string;
+  strMeal: string;
+  strMealThumb: string;
+  strCountry: string | null;
+}
+
+export interface MealDbMealsResponse {
+  meals: MealDbMealSummary[] | null;   // null khi không có kết quả
+}

@@ -1,9 +1,15 @@
 // features/category/categorySlice.ts
-import type { Category } from '../../types';
+import type { Category, MealSummary } from '../../types';
 import { createSlice } from '@reduxjs/toolkit';
-import { fetchCategories } from './categoryThunks';
+import { fetchCategories, fetchMealsByCategory } from './categoryThunks';
 
 type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
+
+export interface MealsEntry {
+  items: MealSummary[];
+  status: Status;
+  error: string | null;
+}
 
 interface CategoryState {
   list: {
@@ -11,10 +17,12 @@ interface CategoryState {
     status: Status;
     error: string | null;
   };
+  mealsByCategory: Record<string, MealsEntry>;
 }
 
 const initialState: CategoryState = {
   list: { items: [], status: 'idle', error: null },
+  mealsByCategory: {}
 };
 
 const categorySlice = createSlice({
@@ -34,6 +42,22 @@ const categorySlice = createSlice({
       .addCase(fetchCategories.rejected, (state, action) => {
         state.list.status = 'failed';
         state.list.error = action.error.message ?? 'Failed to load categories';
+      })
+      .addCase(fetchMealsByCategory.pending, (state, action) => {
+        const name = action.meta.arg;  
+        state.mealsByCategory[name] = { items: [], status: 'loading', error: null };
+      })
+      .addCase(fetchMealsByCategory.fulfilled, (state, action) => {
+        const name = action.meta.arg;
+        state.mealsByCategory[name] = { items: action.payload, status: 'succeeded', error: null };
+      })
+      .addCase(fetchMealsByCategory.rejected, (state, action) => {
+        const name = action.meta.arg;
+        state.mealsByCategory[name] = {
+          items: [],
+          status: 'failed',
+          error: action.error.message ?? 'Failed to load meals',
+        };
       });
   },
 });

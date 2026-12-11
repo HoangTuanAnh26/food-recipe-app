@@ -44,5 +44,14 @@
       "terms": "Terms of Service",
       "cookies": "Cookies"
     }
+  },
+  "categoryMeals": {
+    "eyebrow": "Category",
+    "count_one": "{{count}} recipe",
+    "count_other": "{{count}} recipes",
+    "notFound": "Category not found",
+    "loadMore": "Load More",
+    "emptyTitle": "No recipes yet",
+    "emptyHint": "This category doesn't have any recipes right now."
   }
 }

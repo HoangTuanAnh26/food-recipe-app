@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { Link } from 'react-router-dom';
 import { FaSearch, FaBars, FaTimes } from 'react-icons/fa';
+import { Link, useLocation } from 'react-router-dom';
+
 
 const NAV_LINKS = [
     { to: '/', labelKey: 'nav.home' },
@@ -13,8 +14,11 @@ const NAV_LINKS = [
 const Header: React.FC = () => {
     const { t } = useTranslation();
     const [isOpen, setIsOpen] = useState<boolean>(false);
+    const { pathname } = useLocation();
+    const isHome = pathname === '/';
+
     return (
-        <header className="max-w-[1950px] w-full mx-auto px-4 md:px-10 xl:px-40">
+        <header className={`${isHome ? '' : 'hidden'} md:hidden xl:block max-w-[1950px] w-full mx-auto px-4 md:px-10 xl:px-40`}>
             <div className="flex h-15 md:h-24 lg:h-32 items-center justify-between">
                 <Link to="/" className="text-xl md:text-3xl lg:text-5xl font-bold tracking-tight text-slate-900 whitespace-nowrap shrink-0">
                     Food Recipe

@@ -4,11 +4,14 @@
     "favorites": "Favorites",
     "category": "Category",
     "profile": "Profile",
-    "search": "Search"
+    "search": "Search",
+    "back": "Back",
+    "searchPlaceholder": "Search recipes…"
   },
   "category": {
     "eyebrow": "Browse",
     "title": "All Categories",
+    "barTitle": "Categories",
     "subtitle": "Collections covering every kind of dinner. Pick a category to open its archive.",
     "filterPlaceholder": "Filter categories…",
     "count_one": "{{count}} category",

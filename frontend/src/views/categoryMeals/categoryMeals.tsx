@@ -13,6 +13,7 @@ import LoadingState from '../../components/states/LoadingState';
 import ErrorState from '../../components/states/ErrorState';
 import EmptyState from '../../components/states/EmptyState';
 import { useTranslation } from 'react-i18next';
+import PageTopBar from '../../components/layout/pageTopBar';
 
 const CategoryMeals: React.FC = () => {
     const PAGE_SIZE = 12
@@ -23,7 +24,7 @@ const CategoryMeals: React.FC = () => {
     const categories = useAppSelector(selectCategoryItems);
     const categoryStatus = useAppSelector(selectCategoryStatus);
     const meals = useAppSelector((state) => selectMealsByCategory(state, name));
-    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE); 
+    const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
 
     useEffect(() => {
         dispatch(fetchCategories());
@@ -37,20 +38,24 @@ const CategoryMeals: React.FC = () => {
     const category = categories.find((c) => c.name === name);
     const isPending = (s: string) => s === 'idle' || s === 'loading';
     const CONTAINER = 'max-w-[1950px] w-full mx-auto px-4 md:px-10 xl:px-40 py-6 md:py-8';
+    const topBar = <PageTopBar title={name} backTo="/categories" mobileSearch />;
 
     // Chặn khi chưa có category (cần nó để vẽ header)
     if (isPending(categoryStatus)) {
-        return <div className={CONTAINER}><LoadingState /></div>;
+        return <>{topBar}<div className={CONTAINER}><LoadingState /></div></>;
     }
     if (categoryStatus === 'failed') {
         return (
-            <div className={CONTAINER}>
-                <ErrorState onRetry={() => dispatch(fetchCategories())} />
-            </div>
+            <>
+                {topBar}
+                <div className={CONTAINER}>
+                    <ErrorState onRetry={() => dispatch(fetchCategories())} />
+                </div>
+            </>
         );
     }
     if (!category) {
-        return <div className={CONTAINER}><EmptyState title={t('categoryMeals.notFound')} /></div>;
+        return <>{topBar}<div className={CONTAINER}><EmptyState title={t('categoryMeals.notFound')} /></div></>;
     }
 
     const visibleMeals = meals.items.slice(0, visibleCount);
@@ -58,6 +63,7 @@ const CategoryMeals: React.FC = () => {
 
     return (
         <>
+            {topBar}
             <CategoryMealsHeader category={category} count={meals.items.length} />
 
             <div className={CONTAINER}>

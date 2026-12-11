@@ -1,7 +1,7 @@
 // features/category/categoryThunks.ts
 import { createAsyncThunk } from '@reduxjs/toolkit';
 import { categoryApi } from '../../services/categoryApi';
-import type { Category } from '../../types';
+import type { Category, MealSummary } from '../../types';
 import type { RootState } from '../../app/store';
 
 export const fetchCategories = createAsyncThunk<Category[], void, { state: RootState }>(
@@ -16,3 +16,20 @@ export const fetchCategories = createAsyncThunk<Category[], void, { state: RootS
     },
   }
 );
+
+export const fetchMealsByCategory = createAsyncThunk<
+  MealSummary[],                // kiểu trả về khi thành công
+  string,
+  { state: RootState }
+>(
+  'category/fetchMealsByCategory',
+  async (name) => {
+    return categoryApi.getMealsByCategory(name);
+  },
+  {
+    condition: (name, { getState }) => {
+      const entry = getState().category.mealsByCategory[name];
+      return !entry || entry.status === 'failed';
+    },
+  }
+)

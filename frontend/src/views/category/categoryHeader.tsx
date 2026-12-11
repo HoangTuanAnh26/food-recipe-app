@@ -19,7 +19,7 @@ const CategoryHeader: React.FC<Props> = ({ query, onQueryChange }) => {
           <span className="inline-block text-xs font-extrabold tracking-[0.16em] uppercase text-amber-700">
             {t('category.eyebrow')}
           </span>
-          <h1 className="mt-3.5 font-serif text-[28px] lg:text-[42px] xl:text-[52px] leading-[1.1] font-bold tracking-tight text-slate-900">
+          <h1 className="mt-3.5 font-serif text-[28px] lg:text-[34px] xl:text-[42px] leading-[1.15] font-bold tracking-tight text-slate-900">
             {t('category.title')}
           </h1>
           <p className="mt-3 lg:mt-3.5 max-w-[52ch] text-[15px] lg:text-[17px] text-stone-600">{t('category.subtitle')}</p>

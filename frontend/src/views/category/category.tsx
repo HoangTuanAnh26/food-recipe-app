@@ -10,6 +10,7 @@ import LoadingState from '../../components/states/LoadingState';
 import ErrorState from '../../components/states/ErrorState';
 import EmptyState from '../../components/states/EmptyState';
 import { useNavigate } from 'react-router-dom';
+import PageTopBar from '../../components/layout/pageTopBar';
 
 const Category: React.FC = () => {
   const { t } = useTranslation();
@@ -33,6 +34,7 @@ const Category: React.FC = () => {
   };
   return (
     <>
+      <PageTopBar title={t('category.barTitle')} backTo="/" tabletBack={false} />
       <CategoryHeader query={query} onQueryChange={setQuery} />
 
       <div className="max-w-[1950px] w-full mx-auto px-4 md:px-10 xl:px-40 pb-10 md:pb-16 lg:pb-24">

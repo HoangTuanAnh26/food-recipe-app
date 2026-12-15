@@ -1,10 +1,12 @@
 // app/store.ts
 import { configureStore } from '@reduxjs/toolkit';
 import categoryReducer from '../features/category/categorySlice';
+import recipeDetailReducer from '../features/recipeDetail/recipeDetailSlice';
 
 export const store = configureStore({
   reducer: {
     category: categoryReducer,
+    recipeDetail: recipeDetailReducer
   },
 });
 

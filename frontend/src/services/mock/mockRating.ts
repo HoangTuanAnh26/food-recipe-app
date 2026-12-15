@@ -12,7 +12,7 @@ const ratingFromId = (id: string): number => {
   return Math.round((MIN_RATING + step * 0.1) * 10) / 10;
 };
 
-export const withMockRating = (meal: MealSummary): MealSummary => ({
+export const withMockRating = <T extends { id: string }>(meal: T): T & { rating: number } => ({
   ...meal,
   rating: ratingFromId(meal.id),
 });

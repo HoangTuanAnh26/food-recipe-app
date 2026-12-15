@@ -12,3 +12,21 @@ export interface MealSummary {
   country: string | null;
   rating?: number;
 }
+
+export interface Ingredient {
+  name: string;
+  measure: string;
+}
+
+export interface MealDetail {
+  id: string;
+  name: string;
+  category: string;
+  country: string | null;
+  instructions: string;
+  thumbnail: string;
+  tags: string| null;
+  youtube: string | null;
+  ingredients: Ingredient[];
+  rating?: number;
+}

@@ -8,7 +8,7 @@ import {
     selectMealsByCategory,
 } from '../../features/category/categorySelectors';
 import CategoryMealsHeader from './categoryMealsHeader';
-import RecipeCard from '../recipe/recipeCard';
+import RecipeCard from './recipeCard';
 import LoadingState from '../../components/states/LoadingState';
 import ErrorState from '../../components/states/ErrorState';
 import EmptyState from '../../components/states/EmptyState';
@@ -39,6 +39,8 @@ const CategoryMeals: React.FC = () => {
     const isPending = (s: string) => s === 'idle' || s === 'loading';
     const CONTAINER = 'max-w-[1950px] w-full mx-auto px-4 md:px-10 xl:px-40 py-6 md:py-8';
     const topBar = <PageTopBar title={name} backTo="/categories" mobileSearch />;
+    const visibleMeals = meals.items.slice(0, visibleCount);
+    const hasMore = visibleCount < meals.items.length;
 
     // Chặn khi chưa có category (cần nó để vẽ header)
     if (isPending(categoryStatus)) {
@@ -57,9 +59,6 @@ const CategoryMeals: React.FC = () => {
     if (!category) {
         return <>{topBar}<div className={CONTAINER}><EmptyState title={t('categoryMeals.notFound')} /></div></>;
     }
-
-    const visibleMeals = meals.items.slice(0, visibleCount);
-    const hasMore = visibleCount < meals.items.length;
 
     return (
         <>

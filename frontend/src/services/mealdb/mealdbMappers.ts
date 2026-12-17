@@ -25,13 +25,22 @@ const extractIngredients = (meal: MealDbMealDetail): Ingredient[] => {
   return result;
 };
 
+const STEP_PREFIX = /^(step\s*\d+\s*[:.)-]?|\d+\s*[.)])\s*/i;
+
+const splitInstructions = (text: string): string[] =>
+  text
+    .split(/\r?\n/)                                // tách theo xuống dòng
+    .map((line) => line.trim())
+    .map((line) => line.replace(STEP_PREFIX, '').trim())
+    .filter(Boolean);                                // bỏ phần tử rỗng
+
 export const mapMealDetail = (raw: MealDbMealDetail): MealDetail => ({
   id: raw.idMeal,
   name: raw.strMeal,
   category: raw.strCategory,
   country: raw.strArea || null,
   // TODO: tách instructions thành từng bước (làm ở bước InstructionsPanel)
-  instructions: raw.strInstructions,
+  instructions: splitInstructions(raw.strInstructions ?? ''),
   thumbnail: raw.strMealThumb,
   // TODO: tách tags thành mảng (làm ở bước InstructionsPanel)
   tags: raw.strTags || null,

@@ -1,20 +1,18 @@
-// features/category/categorySlice.ts
+import type { RequestStatus } from '../../types';
 import type { Category, MealSummary } from '../../types';
 import { createSlice } from '@reduxjs/toolkit';
 import { fetchCategories, fetchMealsByCategory } from './categoryThunks';
 
-type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
-
 export interface MealsEntry {
   items: MealSummary[];
-  status: Status;
+  status: RequestStatus;
   error: string | null;
 }
 
 interface CategoryState {
   list: {
     items: Category[];
-    status: Status;
+    status: RequestStatus;
     error: string | null;
   };
   mealsByCategory: Record<string, MealsEntry>;

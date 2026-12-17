@@ -8,9 +8,10 @@ type Props = {
     backTo?: string;        // có → hiện nút ←; không có → trang tab chính (Favorites, Profile)
     tabletBack?: boolean;   // false → nút ← chỉ hiện trên mobile (trang Category)
     mobileSearch?: boolean; // true → mobile cũng hiện 🔍 (tablet luôn hiện)
+    hideOnMobile?: boolean; // true → ẩn cả thanh trên mobile (trang Recipe Detail: ảnh tràn viền có nút riêng)
 };
 
-const PageTopBar: React.FC<Props> = ({ title, backTo, tabletBack = true, mobileSearch = false }) => {
+const PageTopBar: React.FC<Props> = ({ title, backTo, tabletBack = true, mobileSearch = false, hideOnMobile = false }) => {
     const { t } = useTranslation();
     const navigate = useNavigate();
     const location = useLocation();
@@ -23,17 +24,17 @@ const PageTopBar: React.FC<Props> = ({ title, backTo, tabletBack = true, mobileS
 
     return (
         <div
-            className={`xl:hidden flex items-center gap-1 md:gap-2 rail:gap-3.5
+            className={`xl:hidden ${hideOnMobile ? 'hidden md:flex' : 'flex'} items-center gap-1 md:gap-2 rail:gap-3.5
                 h-14 md:h-16 rail:h-[76px]
-                ${backTo ? 'px-2' : 'px-4'} md:pl-5 md:pr-3.5 rail:px-8
-                bg-white border-b border-slate-100`}
+                ${backTo ? 'px-2' : 'px-4'} md:px-10
+                bg-white border-b border-slate-100 sticky top-0 z-40`}
         >
             {backTo && (
                 <button
                     type="button"
                     onClick={goBack}
                     aria-label={t('nav.back')}
-                    className={`${tabletBack ? 'flex' : 'flex md:hidden'} items-center justify-center w-11 h-11 shrink-0 md:-ml-2.5 text-lg text-slate-900`}
+                    className={`${tabletBack ? 'flex' : 'flex md:hidden'} items-center justify-center w-11 h-11 shrink-0 md:-ml-4 text-lg text-slate-900`}
                 >
                     <FaChevronLeft />
                 </button>
@@ -51,7 +52,7 @@ const PageTopBar: React.FC<Props> = ({ title, backTo, tabletBack = true, mobileS
             <Link
                 to="/search"
                 aria-label={t('nav.search')}
-                className={`${mobileSearch ? 'flex' : 'hidden md:flex'} rail:hidden items-center justify-center w-11 h-11 shrink-0 text-[19px] text-slate-900`}
+                className={`${mobileSearch ? 'flex' : 'hidden md:flex'} rail:hidden items-center justify-center w-11 h-11 shrink-0 md:-mr-3 text-[19px] text-slate-900`}
             >
                 <FaSearch />
             </Link>

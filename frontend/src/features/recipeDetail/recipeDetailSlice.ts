@@ -1,12 +1,11 @@
 import type { MealDetail } from '../../types';
+import type { RequestStatus } from '../../types';
 import { createSlice } from '@reduxjs/toolkit';
 import { fetchRecipeDetail } from './recipeDetailThunks';
 
-type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
-
 export interface RecipeDetailEntry {
     item: MealDetail | null;
-    status: Status;
+    status: RequestStatus;
     error: string | null;
 }
 interface RecipeDetailState {

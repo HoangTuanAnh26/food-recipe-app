@@ -2,5 +2,5 @@
 @theme {
   --font-sans: 'Manrope', system-ui, sans-serif;
   --font-serif: 'Playfair Display', serif;
-  --breakpoint-rail: 900px;
+  --breakpoint-rail: 56.25rem;
 }

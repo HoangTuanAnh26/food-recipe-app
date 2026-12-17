@@ -23,10 +23,13 @@ export interface MealDetail {
   name: string;
   category: string;
   country: string | null;
-  instructions: string;
+  instructions: string[];
   thumbnail: string;
   tags: string| null;
   youtube: string | null;
   ingredients: Ingredient[];
   rating?: number;
 }
+
+// Trạng thái của một lần gọi API: dùng chung cho mọi slice
+export type RequestStatus = 'idle' | 'loading' | 'succeeded' | 'failed';

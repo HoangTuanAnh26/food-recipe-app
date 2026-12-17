@@ -56,5 +56,25 @@
     "loadMore": "Load More",
     "emptyTitle": "No recipes yet",
     "emptyHint": "This category doesn't have any recipes right now."
+  },
+  "recipeDetail": {
+    "save": "Save to favorites",
+    "buy": "Buy ingredients",
+    "share": "Share",
+    "rating": "Rating",
+    "notFound": "Recipe not found"
+  },
+  "ingredientsPanel": {
+    "title": "Ingredients",
+    "ready": "{{count}}/{{total}} ready",
+    "toBuy": "{{count}} to buy",
+    "buyCount_one": "Buy {{count}} ingredient",
+    "buyCount_other": "Buy {{count}} ingredients"
+  },
+  "instructionsPanel": {
+    "step": "Steps",
+    "title": "Instructions",
+    "empty": "This recipe doesn't have instructions yet.",
+    "save": "Save to favorites"
   }
 }

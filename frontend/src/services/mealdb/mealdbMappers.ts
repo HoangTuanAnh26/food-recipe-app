@@ -47,3 +47,10 @@ export const mapMealDetail = (raw: MealDbMealDetail): MealDetail => ({
   youtube: raw.strYoutube || null,
   ingredients: extractIngredients(raw),
 });
+
+export const mapSearchResult = (raw: MealDbMealDetail): MealSummary => ({
+  id: raw.idMeal,
+  name: raw.strMeal,
+  thumbnail: raw.strMealThumb,
+  country: raw.strArea || null,
+});

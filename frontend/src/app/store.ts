@@ -2,11 +2,13 @@
 import { configureStore } from '@reduxjs/toolkit';
 import categoryReducer from '../features/category/categorySlice';
 import recipeDetailReducer from '../features/recipeDetail/recipeDetailSlice';
+import searchReducer from '../features/search/searchSlice';
 
 export const store = configureStore({
   reducer: {
     category: categoryReducer,
-    recipeDetail: recipeDetailReducer
+    recipeDetail: recipeDetailReducer,
+    search: searchReducer,
   },
 });
 
